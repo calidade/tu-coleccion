@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10121b" />
+    <title>tu-coleccion</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/vendor/zxing-browser.min.js"></script>
+    <link rel="stylesheet" href="/refinements.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <a class="brand" href="/" aria-label="Inicio"
+        ><span class="brand-symbol">◈</span
+        ><span>TU<span class="brand-sub">COLECCIÓN</span></span></a
+      ><label class="small-label" for="collection-switch"
+        >ESPACIO DE COLECCIÓN</label
+      ><select id="collection-switch" aria-label="Cambiar colección"></select>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom">
+        <button id="new-collection">＋ Nueva colección</button
+        ><button id="schema">▤ Categorías y campos</button
+        ><button id="settings">⚙ Configuración</button>
+        <p>
+          Tu colección. A tu manera.<br /><span
+            >Almacenamiento local · SQLite</span
+          >
+        </p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="collection-heading">
+          <div id="logo" class="collection-logo">◈</div>
+          <div>
+            <span class="eyebrow">EL ARCHIVO DE TUS HISTORIAS</span>
+            <h1 id="collection-name">Tu colección</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="scan">▥ Escanear</button
+          ><button class="primary" id="add">＋ Añadir artículo</button>
+        </div>
+      </header>
+      <section
+        id="stats"
+        class="stats"
+        aria-label="Resumen de la colección"
+      ></section>
+      <section class="workspace">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow" id="view-kicker">TU INVENTARIO</div>
+            <h2 id="view-title">Toda la colección</h2>
+            <p id="view-description">
+              Cada pieza tiene una historia. Encuentra la tuya.
+            </p>
+          </div>
+          <div class="view-switch">
+            <button
+              id="table-view"
+              title="Vista de tabla"
+              aria-label="Vista de tabla"
+            >
+              ☷</button
+            ><button
+              id="grid-view"
+              title="Vista de tarjetas"
+              aria-label="Vista de tarjetas"
+            >
+              ▦</button
+            ><button
+              id="summary-view"
+              title="Totales por categoría"
+              aria-label="Totales por categoría"
+            >
+              ◴
+            </button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <span>⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Buscar por título, plataforma, personaje…"
+              aria-label="Buscar artículos"
+            />
+          </div>
+          <select id="sort" aria-label="Ordenar">
+            <option value="original">Orden original</option>
+            <option value="az">Nombre: A–Z</option>
+            <option value="za">Nombre: Z–A</option>
+            <option value="value">Mayor valor</option>
+            <option value="recent">Últimos añadidos</option></select
+          ><button id="export-csv">Exportar CSV</button>
+        </div>
+        <div id="bulk" class="bulk" hidden></div>
+        <div class="results-line">
+          <span id="result-count"></span><span id="result-value"></span>
+        </div>
+        <div id="content"></div>
+      </section>
+      <footer>
+        TU COLECCIÓN <span>Un lugar para todo lo que coleccionas.</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow" id="modal-kicker">TU COLECCIÓN</span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
