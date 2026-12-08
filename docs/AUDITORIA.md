@@ -5,6 +5,7 @@ Revisión realizada el 8 de diciembre de 2026 en Windows con Node.js 24.22.3. Es
 ## Comprobaciones automáticas
 
 - Instalación con `npm ci --ignore-scripts` en una carpeta nueva, sin bases personales ni dependencias previas: correcta.
+- Arranque y parada con los lanzadores de Windows en una carpeta de instalación vacía: correctos. La comprobación de disponibilidad usa 127.0.0.1 para evitar el retraso de resolución IPv6 de localhost.
 - Sintaxis de servidor, base de datos, interfaz e importador: correcta.
 - Pruebas de API en bases temporales: correctas. Cubren altas, edición, conversión de deseado a inventario, movimientos con conservación de datos, importes negativos, cero y vacíos, imágenes y notas, sustitución de imagen, exportación/restauración completa y borrado en cascada.
 - Aislamiento entre colecciones y rechazo de eliminación de categorías ocupadas: correcto.
@@ -24,6 +25,7 @@ Se revisaron las vistas de tabla, tarjetas y resumen. Se comprobó que las figur
 ## Correcciones durante la revisión
 
 - Creación de la carpeta de datos en el lanzador de instalaciones nuevas.
+- Corrección de la comprobación de arranque del lanzador ante la resolución IPv6 de localhost.
 - Transacción para ediciones múltiples.
 - Limpieza de la base nueva si falla su restauración.
 - Conservación del sufijo de una colección restaurada.
