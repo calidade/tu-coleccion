@@ -1,0 +1,22 @@
+name: Comunicar un error
+description: Ayuda a reproducir un problema de tu-coleccion.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Resultado esperado y observado
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Sistema, navegador y versión de Node.js
+  - type: markdown
+    attributes:
+      value: No adjuntes bases personales, contraseñas ni fotografías privadas.
