@@ -1,0 +1,48 @@
+table,
+.item-title button,
+.toolbar input,
+.toolbar button,
+.toolbar select,
+.field,
+.header-actions button {
+  font-size: 0.875rem;
+}
+th {
+  font-size: 0.875rem;
+}
+#dynamic-fields {
+  display: grid;
+}
+.stat strong {
+  font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+}
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.palette-grid input {
+  height: 42px;
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  #dynamic-fields {
+    grid-template-columns: 1fr;
+  }
+  .stat strong {
+    font-size: 1.55rem;
+  }
+  .palette-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
